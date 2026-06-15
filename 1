@@ -1,0 +1,110 @@
+CREATE DATABASE VENDAS;
+USE VENDAS;
+
+-- 1. Criar Tabela Customers
+CREATE TABLE Customers (
+    CustomerID INT AUTO_INCREMENT,
+    CustomerName VARCHAR(100) NOT NULL,
+    ContactName VARCHAR(100),
+    Address VARCHAR(150),
+    City VARCHAR(50),
+    PostalCode VARCHAR(20),
+    Country VARCHAR(50),
+    CONSTRAINT PK_Customers PRIMARY KEY (CustomerID)
+);
+
+-- 2. Criar Tabela Categories
+CREATE TABLE Categories (
+    CategoryID INT AUTO_INCREMENT,
+    CategoryName VARCHAR(50) NOT NULL,
+    Description VARCHAR(255),
+    CONSTRAINT PK_Categories PRIMARY KEY (CategoryID)
+);
+
+-- 3. Criar Tabela Employees
+CREATE TABLE Employees (
+    EmployeeID INT AUTO_INCREMENT,
+    LastName VARCHAR(50) NOT NULL,
+    FirstName VARCHAR(50) NOT NULL,
+    BirthDate DATE,
+    Photo VARCHAR(255),
+    Notes TEXT,
+    CONSTRAINT PK_Employees PRIMARY KEY (EmployeeID)
+);
+
+-- 4. Criar Tabela Shippers (Necessária para a tabela Orders)
+CREATE TABLE Shippers (
+    ShipperID INT AUTO_INCREMENT,
+    ShipperName VARCHAR(100) NOT NULL,
+    Phone VARCHAR(20),
+    CONSTRAINT PK_Shippers PRIMARY KEY (ShipperID)
+);
+
+-- 5. Criar Tabela Suppliers (Necessária para a tabela Products)
+CREATE TABLE Suppliers (
+    SupplierID INT AUTO_INCREMENT,
+    SupplierName VARCHAR(100) NOT NULL,
+    ContactName VARCHAR(100),
+    Address VARCHAR(150),
+    City VARCHAR(50),
+    PostalCode VARCHAR(20),
+    Country VARCHAR(50),
+    Phone VARCHAR(20),
+    CONSTRAINT PK_Suppliers PRIMARY KEY (SupplierID)
+);
+
+-- 6. Criar Tabela Products
+CREATE TABLE Products (
+    ProductID INT AUTO_INCREMENT,
+    ProductName VARCHAR(100) NOT NULL,
+    SupplierID INT,
+    CategoryID INT,
+    Unit VARCHAR(50),
+    Price DECIMAL(10, 2) NOT NULL,
+    CONSTRAINT PK_Products PRIMARY KEY (ProductID),
+    CONSTRAINT FK_Products_Suppliers FOREIGN KEY (SupplierID) REFERENCES Suppliers(SupplierID),
+    CONSTRAINT FK_Products_Categories FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID)
+);
+
+-- 7. Criar Tabela Orders
+CREATE TABLE Orders (
+    OrderID INT AUTO_INCREMENT,
+    CustomerID INT,
+    EmployeeID INT,
+    OrderDate DATE NOT NULL,
+    ShipperID INT,
+    CONSTRAINT PK_Orders PRIMARY KEY (OrderID),
+    CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+    CONSTRAINT FK_Orders_Employees FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
+    CONSTRAINT FK_Orders_Shippers FOREIGN KEY (ShipperID) REFERENCES Shippers(ShipperID)
+);
+
+-- 8. Criar Tabela OrderDetails
+CREATE TABLE OrderDetails (
+    OrderDetailID INT AUTO_INCREMENT,
+    OrderID INT,
+    ProductID INT,
+    Quantity INT NOT NULL,
+    CONSTRAINT PK_OrderDetails PRIMARY KEY (OrderDetailID),
+    CONSTRAINT FK_OrderDetails_Orders FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    CONSTRAINT FK_OrderDetails_Products FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+);
+
+
+CREATE table  Orders (
+OrderID INT PRIMARY KEY
+CustomerID PK_Oder PRIMARY KEY (Customers),
+EmployeeID
+OrderDate
+ShipperID
+);
+
+
+CREATE table Products (
+ProductID
+ProductName
+SupplierID
+CategoryID
+Unit
+Price
+);
